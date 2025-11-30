@@ -48,21 +48,11 @@ class _WatchlistViewState extends State<_WatchlistView>
   void initState() {
     super.initState();
     _tabController = TabController(length: _watchlistNames.length, vsync: this);
-    _tabController.addListener(_handleTabSelection);
     context.read<WatchlistBloc>().add(LoadWatchlistData(_watchlistNames[0]));
-  }
-
-  void _handleTabSelection() {
-    if (_tabController.indexIsChanging) {
-      context.read<WatchlistBloc>().add(
-        LoadWatchlistData(_watchlistNames[_tabController.index]),
-      );
-    }
   }
 
   @override
   void dispose() {
-    _tabController.removeListener(_handleTabSelection);
     _tabController.dispose();
     super.dispose();
   }
@@ -91,6 +81,9 @@ class _WatchlistViewState extends State<_WatchlistView>
         bottom: WatchListTabBar(
           controller: _tabController,
           tabs: _watchlistNames,
+          onTap: (index) => context.read<WatchlistBloc>().add(
+            LoadWatchlistData(_watchlistNames[index]),
+          ),
         ),
       ),
       body: Column(
@@ -103,6 +96,10 @@ class _WatchlistViewState extends State<_WatchlistView>
                   return const WatchlistShimmer();
                 } else if (state is WatchlistLoaded) {
                   return TabBarView(
+                    // Disable scrolling
+                    // Scrolling listener working delayed providing wrong offset value, current index, isIndexChanging bool etc..
+                    // Resulting in Late WatchList Updation (Bad UX)
+                    physics: const NeverScrollableScrollPhysics(),
                     controller: _tabController,
                     children: _watchlistNames.map((name) {
                       return WatchListGroupTab(stocks: state.stocks);
