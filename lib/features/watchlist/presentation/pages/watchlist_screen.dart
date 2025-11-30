@@ -3,9 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:iouring_machine_task/features/watchlist/data/datasources/watchlist_mock_data_source.dart';
 import 'package:iouring_machine_task/features/watchlist/data/repositories/watchlist_repository_impl.dart';
 import 'package:iouring_machine_task/features/watchlist/domain/usecases/get_watchlist_data.dart';
-import 'package:iouring_machine_task/features/watchlist/presentation/bloc/watchlist_bloc.dart';
-import 'package:iouring_machine_task/features/watchlist/presentation/bloc/watchlist_event.dart';
-import 'package:iouring_machine_task/features/watchlist/presentation/bloc/watchlist_state.dart';
+import 'package:iouring_machine_task/features/watchlist/presentation/bloc/watchlist/watchlist_bloc.dart';
+import 'package:iouring_machine_task/features/watchlist/presentation/bloc/watchlist/watchlist_event.dart';
+import 'package:iouring_machine_task/features/watchlist/presentation/bloc/watchlist/watchlist_state.dart';
 import 'package:iouring_machine_task/features/watchlist/presentation/widgets/watch_list_group_tab.dart';
 import 'package:iouring_machine_task/features/watchlist/presentation/widgets/scrip_search_bar.dart';
 import 'package:iouring_machine_task/features/watchlist/presentation/widgets/watch_list_tab_bar.dart';
@@ -47,7 +47,7 @@ class WatchlistScreen extends StatelessWidget {
           ),
           body: Column(
             children: [
-              ScripSearchBar(navToSearchOnTap: true),
+              ScripSearchBar(isReadOnly: true),
               Expanded(
                 child: BlocBuilder<WatchlistBloc, WatchlistState>(
                   builder: (context, state) {

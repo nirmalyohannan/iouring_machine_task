@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:iouring_machine_task/features/watchlist/presentation/bloc/watchlist_bloc.dart';
-import 'package:iouring_machine_task/features/watchlist/presentation/bloc/watchlist_event.dart';
 import 'package:iouring_machine_task/features/watchlist/presentation/pages/scrip_search_screen.dart';
 
 class ScripSearchBar extends StatelessWidget {
-  final bool navToSearchOnTap;
-  const ScripSearchBar({super.key, this.navToSearchOnTap = false});
+  final bool isReadOnly;
+  final ValueChanged<String>? onChanged;
+  final bool autoFocus;
+
+  const ScripSearchBar({
+    super.key,
+    this.isReadOnly = false,
+    this.onChanged,
+    this.autoFocus = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -24,23 +29,19 @@ class ScripSearchBar extends StatelessWidget {
           child: Material(
             color: Colors.transparent,
             child: TextField(
-              onTap: !navToSearchOnTap
-                  ? null
-                  : () {
+              autofocus: autoFocus,
+              readOnly: isReadOnly,
+              onTap: isReadOnly
+                  ? () {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
                           builder: (context) => const SearchScripScreen(),
                         ),
                       );
-                    },
-              onChanged: navToSearchOnTap
-                  ? null
-                  : (value) {
-                      context.read<WatchlistBloc>().add(
-                        SearchWatchlistData(query: value),
-                      );
-                    },
+                    }
+                  : null,
+              onChanged: onChanged,
               decoration: InputDecoration(
                 hintText: 'Search and Add Scripts',
                 hintStyle: const TextStyle(color: Colors.grey, fontSize: 16),
