@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:iouring_machine_task/features/watchlist/presentation/bloc/watchlist_bloc.dart';
+import 'package:iouring_machine_task/features/watchlist/presentation/bloc/watchlist_event.dart';
 
 class WatchListSearchBar extends StatelessWidget {
   const WatchListSearchBar({super.key});
@@ -14,27 +17,33 @@ class WatchListSearchBar extends StatelessWidget {
           borderRadius: BorderRadius.circular(4),
           border: Border.all(color: Colors.grey.shade300),
         ),
-        child: Row(
-          children: [
-            const SizedBox(width: 12),
-            const Icon(Icons.search, color: Colors.grey),
-            const SizedBox(width: 12),
-            const Expanded(
-              child: Text(
-                'Search and Add Scripts',
-                style: TextStyle(color: Colors.grey, fontSize: 16),
-              ),
+        child: TextField(
+          onChanged: (value) {
+            context.read<WatchlistBloc>().add(
+              SearchWatchlistData(query: value),
+            );
+          },
+          decoration: InputDecoration(
+            hintText: 'Search and Add Scripts',
+            hintStyle: const TextStyle(color: Colors.grey, fontSize: 16),
+            prefixIcon: const Icon(Icons.search, color: Colors.grey),
+            border: InputBorder.none,
+            contentPadding: const EdgeInsets.symmetric(vertical: 10),
+            suffixIcon: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(width: 1, height: 24, color: Colors.grey.shade300),
+                IconButton(
+                  icon: const Icon(Icons.grid_view, color: Color(0xFF00BFA5)),
+                  onPressed: () {},
+                ),
+                IconButton(
+                  icon: const Icon(Icons.tune, color: Color(0xFF00BFA5)),
+                  onPressed: () {},
+                ),
+              ],
             ),
-            Container(width: 1, height: 24, color: Colors.grey.shade300),
-            IconButton(
-              icon: const Icon(Icons.grid_view, color: Color(0xFF00BFA5)),
-              onPressed: () {},
-            ),
-            IconButton(
-              icon: const Icon(Icons.tune, color: Color(0xFF00BFA5)),
-              onPressed: () {},
-            ),
-          ],
+          ),
         ),
       ),
     );
