@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
+
+import 'package:iouring_machine_task/features/watchlist/presentation/widgets/animate_list_item.dart';
 import 'package:iouring_machine_task/features/watchlist/domain/entities/stock_entity.dart';
 import 'package:iouring_machine_task/features/watchlist/presentation/widgets/stock_list_item.dart';
 
@@ -17,13 +18,8 @@ class WatchListGroupTab extends StatelessWidget {
       itemCount: stocks.length,
       separatorBuilder: (context, index) => const Divider(height: 1),
       itemBuilder: (context, index) {
-        return Animate(
-          autoPlay: true,
-          delay: Duration(milliseconds: 75 * index),
-          effects: [
-            FadeEffect(),
-            MoveEffect(begin: const Offset(20, 0), end: Offset.zero),
-          ],
+        return AnimateListItem(
+          index: index,
           child: StockListItem(stock: stocks[index]),
         );
       },

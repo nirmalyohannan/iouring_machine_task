@@ -4,7 +4,9 @@ import 'package:iouring_machine_task/features/watchlist/data/datasources/scrip_d
 import 'package:iouring_machine_task/features/watchlist/data/repositories/scrip_repository_impl.dart';
 import 'package:iouring_machine_task/features/watchlist/domain/usecases/search_scrips.dart';
 import 'package:iouring_machine_task/features/watchlist/presentation/bloc/scrip_search/scrip_search_bloc.dart';
-import 'package:iouring_machine_task/features/watchlist/presentation/widgets/scrip_search_bar.dart';
+import 'package:iouring_machine_task/features/watchlist/presentation/widgets/scrip_search_item.dart';
+import 'package:iouring_machine_task/features/watchlist/presentation/widgets/animate_list_item.dart';
+import 'package:iouring_machine_task/features/watchlist/presentation/widgets/search_scrip_appbar.dart';
 
 class SearchScripScreen extends StatelessWidget {
   const SearchScripScreen({super.key});
@@ -27,31 +29,7 @@ class _SearchScripView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(80),
-        child: SafeArea(
-          child: Row(
-            children: [
-              IconButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                },
-                icon: const Icon(Icons.arrow_back),
-              ),
-              Expanded(
-                child: ScripSearchBar(
-                  autoFocus: true,
-                  onChanged: (query) {
-                    context.read<ScripSearchBloc>().add(
-                      SearchQueryChanged(query),
-                    );
-                  },
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
+      appBar: SearchScripAppBar(),
       body: BlocBuilder<ScripSearchBloc, ScripSearchState>(
         builder: (context, state) {
           if (state is ScripSearchLoading) {
@@ -65,32 +43,9 @@ class _SearchScripView extends StatelessWidget {
               separatorBuilder: (context, index) => const Divider(height: 1),
               itemBuilder: (context, index) {
                 final scrip = state.scrips[index];
-                return ListTile(
-                  title: Text(scrip.symbol),
-                  subtitle: Text(scrip.exchange),
-                  trailing: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Text(
-                        scrip.price.toStringAsFixed(2),
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 14,
-                        ),
-                      ),
-                      Text(
-                        '${scrip.change > 0 ? '+' : ''}${scrip.change.toStringAsFixed(2)} (${scrip.changePercent.toStringAsFixed(2)}%)',
-                        style: TextStyle(
-                          color: scrip.change >= 0 ? Colors.green : Colors.red,
-                          fontSize: 12,
-                        ),
-                      ),
-                    ],
-                  ),
-                  onTap: () {
-                    // Handle scrip selection if needed
-                  },
+                return AnimateListItem(
+                  index: index,
+                  child: ScripSearchItem(scrip: scrip),
                 );
               },
             );
