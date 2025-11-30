@@ -9,6 +9,7 @@ import 'package:iouring_machine_task/features/watchlist/presentation/bloc/watchl
 import 'package:iouring_machine_task/features/watchlist/presentation/widgets/watch_list_group_tab.dart';
 import 'package:iouring_machine_task/features/watchlist/presentation/widgets/watch_list_search_bar.dart';
 import 'package:iouring_machine_task/features/watchlist/presentation/widgets/watch_list_tab_bar.dart';
+import 'package:iouring_machine_task/features/watchlist/presentation/widgets/watchlist_shimmer.dart';
 
 class WatchlistScreen extends StatelessWidget {
   const WatchlistScreen({super.key});
@@ -51,7 +52,7 @@ class WatchlistScreen extends StatelessWidget {
                 child: BlocBuilder<WatchlistBloc, WatchlistState>(
                   builder: (context, state) {
                     if (state is WatchlistLoading) {
-                      return const Center(child: CircularProgressIndicator());
+                      return const WatchlistShimmer();
                     } else if (state is WatchlistLoaded) {
                       return TabBarView(
                         children: [
