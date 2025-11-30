@@ -7,7 +7,7 @@ import 'package:iouring_machine_task/features/watchlist/presentation/bloc/watchl
 import 'package:iouring_machine_task/features/watchlist/presentation/bloc/watchlist_event.dart';
 import 'package:iouring_machine_task/features/watchlist/presentation/bloc/watchlist_state.dart';
 import 'package:iouring_machine_task/features/watchlist/presentation/widgets/watch_list_group_tab.dart';
-import 'package:iouring_machine_task/features/watchlist/presentation/widgets/watch_list_search_bar.dart';
+import 'package:iouring_machine_task/features/watchlist/presentation/widgets/scrip_search_bar.dart';
 import 'package:iouring_machine_task/features/watchlist/presentation/widgets/watch_list_tab_bar.dart';
 import 'package:iouring_machine_task/features/watchlist/presentation/widgets/watchlist_shimmer.dart';
 
@@ -47,7 +47,7 @@ class WatchlistScreen extends StatelessWidget {
           ),
           body: Column(
             children: [
-              WatchListSearchBar(),
+              ScripSearchBar(navToSearchOnTap: true),
               Expanded(
                 child: BlocBuilder<WatchlistBloc, WatchlistState>(
                   builder: (context, state) {
