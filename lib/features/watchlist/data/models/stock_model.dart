@@ -12,7 +12,6 @@ class StockModel extends StockEntity {
     required super.bidPrice,
     required super.askQty,
     required super.askPrice,
-    super.has52WTag,
   });
 
   factory StockModel.fromJson(Map<String, dynamic> json) {
@@ -27,7 +26,6 @@ class StockModel extends StockEntity {
       bidPrice: (json['bidPrice'] as num).toDouble(),
       askQty: json['askQty'],
       askPrice: (json['askPrice'] as num).toDouble(),
-      has52WTag: json['has52WTag'] ?? false,
     );
   }
 
@@ -43,7 +41,6 @@ class StockModel extends StockEntity {
       'bidPrice': bidPrice,
       'askQty': askQty,
       'askPrice': askPrice,
-      'has52WTag': has52WTag,
     };
   }
 }

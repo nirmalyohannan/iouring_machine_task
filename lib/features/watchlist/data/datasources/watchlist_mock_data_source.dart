@@ -2,12 +2,8 @@ import 'package:iouring_machine_task/features/watchlist/data/datasources/watchli
 import 'package:iouring_machine_task/features/watchlist/data/models/stock_model.dart';
 
 class WatchlistMockDataSource implements WatchlistDataSource {
-  @override
-  Future<List<StockModel>> getWatchlistData() async {
-    // Simulate network delay
-    await Future.delayed(const Duration(seconds: 1));
-
-    return [
+  final Map<String, List<StockModel>> _mockWatchlists = {
+    'Watchlist 1': [
       const StockModel(
         symbol: 'NATIONALUM',
         exchange: 'NSE',
@@ -56,43 +52,90 @@ class WatchlistMockDataSource implements WatchlistDataSource {
         askQty: 9,
         askPrice: 11625.00,
       ),
+    ],
+    'Tata Stocks': [
       const StockModel(
-        symbol: 'TITAN',
+        symbol: 'TATASTEEL',
         exchange: 'NSE',
-        price: 3264.05,
-        change: 8.60,
-        changePercent: 0.26,
+        price: 150.0,
+        change: 2.5,
+        changePercent: 1.69,
         isUp: true,
-        bidQty: 84,
-        bidPrice: 3264.05,
-        askQty: 34,
-        askPrice: 3264.40,
-      ),
-      const StockModel(
-        symbol: 'TECHM',
-        exchange: 'NSE',
-        price: 1686.60,
-        change: 6.40,
-        changePercent: 0.38,
-        isUp: true,
-        bidQty: 24,
-        bidPrice: 1686.50,
+        bidQty: 100,
+        bidPrice: 149.5,
         askQty: 50,
-        askPrice: 1686.65,
+        askPrice: 150.5,
       ),
       const StockModel(
-        symbol: 'TCS',
+        symbol: 'TATAMOTORS',
         exchange: 'NSE',
-        price: 3942.00,
-        change: -8.15,
-        changePercent: -0.20,
+        price: 2500.0,
+        change: -10.0,
+        changePercent: -0.4,
         isUp: false,
-        bidQty: 12,
-        bidPrice: 3942.00,
-        askQty: 13,
-        askPrice: 3942.70,
-        has52WTag: true,
+        bidQty: 200,
+        bidPrice: 2499.0,
+        askQty: 150,
+        askPrice: 2501.0,
       ),
-    ];
+    ],
+    'Watchlist 3': [
+      const StockModel(
+        symbol: 'INFY',
+        exchange: 'NSE',
+        price: 1400.0,
+        change: 5.0,
+        changePercent: 0.36,
+        isUp: true,
+        bidQty: 500,
+        bidPrice: 1399.0,
+        askQty: 300,
+        askPrice: 1401.0,
+      ),
+    ],
+    'NIFTY': [
+      const StockModel(
+        symbol: 'HDFCBANK',
+        exchange: 'NSE',
+        price: 1600.0,
+        change: 15.0,
+        changePercent: 0.95,
+        isUp: true,
+        bidQty: 1000,
+        bidPrice: 1599.0,
+        askQty: 800,
+        askPrice: 1601.0,
+      ),
+      const StockModel(
+        symbol: 'ICICIBANK',
+        exchange: 'NSE',
+        price: 950.0,
+        change: -5.0,
+        changePercent: -0.52,
+        isUp: false,
+        bidQty: 600,
+        bidPrice: 949.0,
+        askQty: 400,
+        askPrice: 951.0,
+      ),
+      const StockModel(
+        symbol: 'SBIN',
+        exchange: 'NSE',
+        price: 580.0,
+        change: 8.0,
+        changePercent: 1.4,
+        isUp: true,
+        bidQty: 700,
+        bidPrice: 579.0,
+        askQty: 500,
+        askPrice: 581.0,
+      ),
+    ],
+  };
+  @override
+  Future<List<StockModel>> getWatchlistData(String watchlistName) async {
+    // Simulate network delay
+    await Future.delayed(const Duration(milliseconds: 500));
+    return _mockWatchlists[watchlistName] ?? [];
   }
 }

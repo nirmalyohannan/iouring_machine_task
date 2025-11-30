@@ -17,7 +17,6 @@ class ScripDataSourceImpl implements ScripDataSource {
       bidPrice: 149.5,
       askQty: 50,
       askPrice: 150.5,
-      has52WTag: false,
     ),
     const StockModel(
       symbol: 'RELIANCE',
@@ -30,7 +29,6 @@ class ScripDataSourceImpl implements ScripDataSource {
       bidPrice: 2499.0,
       askQty: 150,
       askPrice: 2501.0,
-      has52WTag: true,
     ),
     const StockModel(
       symbol: 'INFY',
@@ -43,7 +41,6 @@ class ScripDataSourceImpl implements ScripDataSource {
       bidPrice: 1399.0,
       askQty: 300,
       askPrice: 1401.0,
-      has52WTag: false,
     ),
     const StockModel(
       symbol: 'HDFCBANK',
@@ -56,7 +53,6 @@ class ScripDataSourceImpl implements ScripDataSource {
       bidPrice: 1599.0,
       askQty: 800,
       askPrice: 1601.0,
-      has52WTag: false,
     ),
     const StockModel(
       symbol: 'ICICIBANK',
@@ -69,7 +65,6 @@ class ScripDataSourceImpl implements ScripDataSource {
       bidPrice: 949.0,
       askQty: 400,
       askPrice: 951.0,
-      has52WTag: false,
     ),
     const StockModel(
       symbol: 'SBIN',
@@ -82,7 +77,6 @@ class ScripDataSourceImpl implements ScripDataSource {
       bidPrice: 579.0,
       askQty: 500,
       askPrice: 581.0,
-      has52WTag: false,
     ),
     const StockModel(
       symbol: 'ADANIENT',
@@ -95,7 +89,6 @@ class ScripDataSourceImpl implements ScripDataSource {
       bidPrice: 2399.0,
       askQty: 200,
       askPrice: 2401.0,
-      has52WTag: true,
     ),
     const StockModel(
       symbol: 'WIPRO',
@@ -108,7 +101,6 @@ class ScripDataSourceImpl implements ScripDataSource {
       bidPrice: 399.0,
       askQty: 300,
       askPrice: 401.0,
-      has52WTag: false,
     ),
     const StockModel(
       symbol: 'TCS',
@@ -121,7 +113,6 @@ class ScripDataSourceImpl implements ScripDataSource {
       bidPrice: 3499.0,
       askQty: 100,
       askPrice: 3501.0,
-      has52WTag: false,
     ),
     const StockModel(
       symbol: 'ITC',
@@ -134,7 +125,6 @@ class ScripDataSourceImpl implements ScripDataSource {
       bidPrice: 449.0,
       askQty: 600,
       askPrice: 451.0,
-      has52WTag: false,
     ),
   ];
 

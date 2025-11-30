@@ -11,7 +11,6 @@ class StockEntity extends Equatable {
   final double bidPrice;
   final int askQty;
   final double askPrice;
-  final bool has52WTag;
 
   const StockEntity({
     required this.symbol,
@@ -24,7 +23,6 @@ class StockEntity extends Equatable {
     required this.bidPrice,
     required this.askQty,
     required this.askPrice,
-    this.has52WTag = false,
   });
 
   @override
@@ -39,6 +37,5 @@ class StockEntity extends Equatable {
     bidPrice,
     askQty,
     askPrice,
-    has52WTag,
   ];
 }

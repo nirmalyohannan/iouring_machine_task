@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 class WatchListTabBar extends StatelessWidget implements PreferredSizeWidget {
-  const WatchListTabBar({super.key});
+  final TabController controller;
+  final List<String> tabs;
+  const WatchListTabBar({super.key, required this.controller, required this.tabs});
 
   @override
   Size get preferredSize => const Size.fromHeight(50);
@@ -12,6 +14,7 @@ class WatchListTabBar extends StatelessWidget implements PreferredSizeWidget {
       children: [
         Expanded(
           child: TabBar(
+            controller: controller,
             isScrollable: true,
             labelColor: const Color(0xFF00BFA5),
             unselectedLabelColor: Colors.grey,
@@ -21,12 +24,7 @@ class WatchListTabBar extends StatelessWidget implements PreferredSizeWidget {
               fontSize: 16,
               fontWeight: FontWeight.w500,
             ),
-            tabs: const [
-              Tab(text: 'Watchlist 1'),
-              Tab(text: 'Watchlist 🤖'),
-              Tab(text: 'Watchlist 3'),
-              Tab(text: 'NIFTY'),
-            ],
+            tabs: tabs.map((name) => Tab(text: name)).toList(),
           ),
         ),
         IconButton(

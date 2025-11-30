@@ -8,7 +8,7 @@ class WatchlistRepositoryImpl implements WatchlistRepository {
   WatchlistRepositoryImpl({required this.dataSource});
 
   @override
-  Future<List<StockEntity>> getWatchlistData() async {
-    return await dataSource.getWatchlistData();
+  Future<List<StockEntity>> getWatchlistData(String watchlistName) async {
+    return await dataSource.getWatchlistData(watchlistName);
   }
 }

@@ -6,7 +6,7 @@ class GetWatchlistData {
 
   GetWatchlistData(this.repository);
 
-  Future<List<StockEntity>> call() async {
-    return await repository.getWatchlistData();
+  Future<List<StockEntity>> call(String watchlistName) async {
+    return await repository.getWatchlistData(watchlistName);
   }
 }

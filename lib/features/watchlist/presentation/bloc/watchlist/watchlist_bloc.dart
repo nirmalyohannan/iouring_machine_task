@@ -16,7 +16,7 @@ class WatchlistBloc extends Bloc<WatchlistEvent, WatchlistState> {
   ) async {
     emit(WatchlistLoading());
     try {
-      final stocks = await getWatchlistData();
+      final stocks = await getWatchlistData(event.watchlistName);
       emit(WatchlistLoaded(stocks));
     } catch (e) {
       emit(WatchlistError(e.toString()));
