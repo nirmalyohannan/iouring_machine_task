@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:iouring_machine_task/stock_data_model.dart';
+import 'package:iouring_machine_task/features/watchlist/domain/entities/stock_entity.dart';
 
 class StockListItem extends StatelessWidget {
-  final StockData stock;
+  final StockEntity stock;
 
   const StockListItem({super.key, required this.stock});
 
